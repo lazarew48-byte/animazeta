@@ -22,7 +22,7 @@ Anima v5 — живой компаньон. Склейка: тело v3 (пар�
 Память: pet_memory.json рядом со скриптом. НЕ удаляйте его — это душа питомца.
 """
 
-import json, os, re, sys, time, random, hashlib, zipfile
+import json, os, re, sys, time, random, hashlib, zipfile, shutil
 from collections import Counter, defaultdict
 
 try:
@@ -169,6 +169,9 @@ def short(s, n=90):
     return s if len(s) <= n else s[:n].rstrip() + "…"
 
 
+QUERY_STOP = {"как", "что", "кто", "когда", "где", "почему", "сколько", "какие",
+              "какой", "какая", "зачем", "откуда", "можно", "нужно", "есть", "ли", "там", "это"}
+
 class PetAgent:
     """Мозг питомца. Полностью отделён от интерфейса: можно тестировать без окна."""
 
@@ -239,8 +242,16 @@ class PetAgent:
         for f in self.facts + self.quarantine:
             f["hash"] = hashlib.sha1(re.sub(r"\s+", " ", f["text"]).strip().lower()
                                      .encode("utf-8")).hexdigest()[:16]
-        with open(self.memory_path, "w", encoding="utf-8") as f:
+        with open(self.memory_path + ".tmp", "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
+        # Атомарное сохранение: временный файл -> замена. Сбой посреди записи
+        # больше не портит память; перед заменой остаётся копия .bak.
+        if os.path.exists(self.memory_path):
+            try:
+                shutil.copyfile(self.memory_path, self.memory_path + ".bak")
+            except Exception:
+                pass
+        os.replace(self.memory_path + ".tmp", self.memory_path)
 
     def level(self):
         name = LEVELS[0][1]
@@ -545,6 +556,44 @@ class PetAgent:
                 scored.append((score, f))
         scored.sort(key=lambda x: (-x[0], -x[1]["trust"], x[1]["id"]))
         return [f for _, f in scored[:3]], cleaned
+
+    def smart_query(self, q, top=8, min_rel=0.4, floor=1.5):
+        """Честный поиск с морфологией (префиксы 4+ символов: «свадьба» найдёт
+        «свадебный») и нормированным порогом релевантности.
+
+        Возвращает (hits, verdict): verdict == "не знаю", если лучшее совпадение
+        слабее порога — Анима не выдаёт нерелевантные факты за ответ."""
+        toks = [t.replace("ё", "е") for t in re.findall(r"[a-zа-яё0-9]{3,}", (q or "").lower())]
+        toks = [t for t in toks if t not in QUERY_STOP and len(t) >= 4]
+        if not toks:
+            return [], "не знаю (нет ключевых слов)"
+        scored = []
+        best = 0.0
+        for f in self.facts:
+            ftext = (f.get("text") or "").lower().replace("ё", "е")
+            ftoks = set(re.findall(r"[a-zа-я0-9]{3,}", ftext))
+            ftags = {t.replace("ё", "е") for t in f.get("tags", [])}
+            sc = 0.0
+            for t in toks:
+                if t in ftags:
+                    sc += 2.0
+                elif t in ftoks:
+                    sc += 1.0
+                else:
+                    p4 = t[:4]
+                    if len(p4) == 4:
+                        if any(x.startswith(p4) for x in ftags if len(x) >= 4):
+                            sc += 1.0
+                        elif any(x.startswith(p4) for x in ftoks if len(x) >= 4):
+                            sc += 0.7
+            if sc > 0:
+                scored.append((sc, f))
+                best = max(best, sc)
+        if not scored or best < floor:
+            return [], "не знаю"
+        scored.sort(key=lambda x: -x[0])
+        hits = [f for s, f in scored if s >= best * min_rel][:top]
+        return hits, ("знаю" if hits else "не знаю")
 
     def query(self, text):
         if self.level_idx() == 0:

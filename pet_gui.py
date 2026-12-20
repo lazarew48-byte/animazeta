@@ -43,6 +43,89 @@ BARS = [("energy", "🍽 Сытость"), ("mood", "😊 Настроение")
 SECTIONS = [("life", "ЖИЗНЬ"), ("feed", "НАКОРМИТЬ"), ("walk", "ПРОГУЛКА"), ("sleep", "СОН"),
             ("ask", "СПРОСИТЬ"), ("care", "ЗАБОТА"), ("helpers", "ПОМОЩНИКИ"), ("settings", "НАСТРОЙКИ")]
 
+KP_CHECKLIST = [
+    ("Полные реквизиты сторон (ИП/ООО, ИНН, контакты)",
+     ["инн", "огрн", "паспорт", "реквизит"]),
+    ("Дата, время начала и окончания мероприятия",
+     ["дата мероприятия", "время начала", "время оконч", "начало мероприятия"]),
+    ("Место проведения (адрес площадки)",
+     ["адрес", "площадка", "место проведения", "зал"]),
+    ("Предмет договора: перечень услуг (ведение, DJ, свет)",
+     ["предмет", "услуг", "ведение", "диджей", "дж"]),
+    ("Стоимость и порядок расчёта",
+     ["стоимость", "цена", "руб", "сумма"]),
+    ("Предоплата: размер % и срок",
+     ["предоплат", "аванс", "задаток"]),
+    ("Перенос/отмена и возврат предоплаты",
+     ["перенос", "отмен", "возврат", "аннулир"]),
+    ("Ответственность сторон за неявку/срыв",
+     ["ответственност", "штраф", "неустойка", "срыв"]),
+    ("Форс-мажор",
+     ["форс-мажор", "форс мажор", "непреодолимой силы", "чрезвычайн"]),
+    ("Согласие на фото/видео и публикацию",
+     ["фото", "видео", "изображени", "съёмк", "съемк"]),
+    ("Персональные данные гостей",
+     ["персональных данных", "152-фз", "152 фз", "пдн"]),
+    ("Технические требования (звук, микрофоны, питание)",
+     ["звук", "микрофон", "оборудован", "питание", "розетк"]),
+    ("Подписи сторон и дата договора",
+     ["подпис", "дата договора"]),
+    ("Приложения (сценарий, тайминг) — часть договора",
+     ["приложен", "сценарий", "тайминг", "программа"]),
+]
+
+KP_TEMPLATES = {
+    "бриф клиента": """БРИФ КЛИЕНТА — «Креативный праздник»
+Дата мероприятия: [дата]
+Время: начало [..:..] / окончание [..:..]
+Площадка: [название, адрес, есть ли звук/свет]
+Повод: [свадьба / юбилей / корпоратив / выпускной / НГ]
+Число гостей: [..], возрастной состав: [..]
+Бюджет (ориентир): [..]
+Что уже есть у клиента: [DJ/фотограф/ведомый свет...]
+Пожелания по стилю: [..]
+СТОП-ЛИСТ (чего не будет): [пошлые конкурсы и т.п.]
+Контакт заказчика: [имя, телефон, telegram]
+Как передать: этот текст вставить в переписку и заполнить вместе с клиентом.""",
+    "тайминг мероприятия": """ТАЙМИНГ МЕРОПРИЯТИЯ
+[17:00] приезд команды, проверка звука и света
+[17:30] встреча гостей, welcome-зона
+[18:00] начало программы, представление команды
+[18:20] поздравительный блок, тост
+[19:00] интерактив 1 ([название])
+[19:30] горячее, пауза
+[20:00] интерактив 2 ([название])
+[20:40] танцевальный блок (DJ)
+[21:20] финал: торт, финальная сцена
+[21:45] разъезд гостей, разбор оборудования
+Замечания площадки: [..]""",
+    "план подготовки (календарь)": """ПЛАН ПОДГОТОВКИ
+За 30 дней: концепция согласована, дата забронирована, предоплата получена
+За 21 день: площадка подтверждена, подрядчики (DJ/свет/фото) подтверждены
+За 14 дней: сценарий первый вариант отправлен клиенту
+За 7 дней: правки внесены, тайминг утверждён, райдер площадки согласован
+За 3 дня: трек-лист и entrances получены, список гостей проверен
+За 1 день: сборка команды, контрольная связка по таймингу
+День Х: приезд за 30-45 минут до гостей, проверка звука/света/микрофонов""",
+    "технический райдер": """ТЕХНИЧЕСКИЙ РАЙДЕР (шаблон)
+Площадка: [название]
+Звук: [своя акустика / звук площадки], мощность достаточна на [N] гостей
+Микрофоны: [радио-петличка / радиосистема x1 / гарнитура]
+Свет: [свет площадки / наш светорежиссёр с комплектом]
+Питание: минимум [N] розеток на сцене/стойке DJ
+Затемнение: [нужно/не нужно для шоу-номеров]
+Доступ команды: время входа [..], парковка [..]
+Ответственный от площадки: [имя, телефон]""",
+    "запрос плейлиста": """ЗАПРОС ПЛЕЙЛИСТА У КЛИЕНТА
+1. Три трека, под которые вы хотите войти в зал: [1][2][3]
+2. Первый танец: [трек] (полная/урезанная версия?)
+3. Запреты: артисты или жанры, которых НЕ должно звучать: [..]
+4. Обязательные «золотые» треки поколения родителей: [..]
+5. Момент торта: [трек]
+6. Финал вечера: [трек]
+Отправить DJ не позднее, чем за 3 дня.""",
+}
+
 SECTION_INFO = {
     "life": ("🐾 ЖИЗНЬ", "Здесь живёт Анима. Кормите её текстами и папками, отправляйте гулять за новостями, "
                          "укладывайте спать и спрашивайте о том, что она знает. Остальное она делает сама."),
@@ -59,11 +142,12 @@ SECTION_INFO = {
                             "и своей памяти. Ничего не придумывает: если не знает — честно скажет."),
     "care": ("❤ ЗАБОТА", "Погладить, умыть, сделать копию памяти, посмотреть прошлые сны. Забота — часть жизни питомца: "
                           "настроение влияет на то, какие сны ей снятся."),
-    "helpers": ("🧩 ПОМОЩНИКИ", "Помощники растут вместе с Анимой: «Обновить знания» берёт свежий снимок её памяти "
-                                 "и пересобирает пакет зоны. «Спросить» ищет слово или фразу во всей памяти Анимы — "
-                                 "с нейронкой отвечает связно, без неё показывает найденные факты. «Отсоединить» "
-                                 "экспортирует помощника в самостоятельный файл helper_<имя>.py со встроенными "
-                                 "знаниями на момент отсоединения: python helper_<имя>.py --q «вопрос»."),
+            "helpers": ("🧩 ПОМОЩНИКИ", "Помощники растут вместе с Анимой: «Обновить знания» берёт свежий снимок её памяти "
+                                 "и пересобирает пакет зоны; «Спросить» ищет по всей памяти Анимы; «Отсоединить» "
+                                 "экспортирует самостоятельного помощника helper_<имя>.py с окном: вопросы по знаниям, "
+                                 "проверка документов (docx/pdf/txt/html) по вшитому чек-листу договора и готовые шаблоны "
+                                 "брифов и таймингов. python helper_<имя>.py --q «вопрос» — ответ в консоль; "
+                                 "--check файл — проверка документа в консоль."),
     "settings": ("⚙ НАСТРОЙКИ", "Путь памяти, темы прогулок (sources.txt), как часто гулять, какая модель отвечает. "
                                  "Здесь же — полный инженерный центр (hub_gui.py) для тонкой настройки."),
 }
@@ -903,39 +987,22 @@ class PetApp:
             print("    фокус-теги не заданы — взяты последние 400 фактов (самые свежие)")
 
     def _memory_retrieval(self, q, top=8):
-        """Слово или сочетание слов → факты из всей памяти Анимы: лексика + векторная близость."""
+        """Честный поиск по всей памяти Анимы: морфология (префиксы 4+), нормированный
+        порог; при низкой релевантности — честное «не знаю» вместо нерелевантных фактов."""
         mp = mempath(self.cfg)
-        mem = A.load_memory(mp)
-        facts = mem.get("facts", [])
-        qt = set(A.make_tags(q)) | set(re.findall(r"[a-zа-яё0-9]{3,}", q.lower()))
-        cand = []
-        for f in facts:
-            ft = set(f.get("tags", []))
-            sc = 2.0 * sum(1 for t in qt if t in ft)
-            if not sc:
-                txt = (f.get("text") or "").lower()
-                sc = sum(1.0 for t in qt if t in txt)
-                if not sc:
-                    continue
-            cand.append((sc, f))
-        cand.sort(key=lambda x: -x[0])
-        cand = cand[:60]
-        if V is not None and cand:
+        ag = getattr(self, "_q_agent", None)
+        if ag is None or getattr(self, "_q_path", None) != mp:
             try:
-                import math as _m
-                qv = dict(V.embed(q))
-
-                def cos(f):
-                    fv = dict(V.embed(f.get("text", "")))
-                    inter = sum(w * qv[i] for i, w in fv.items() if i in qv)
-                    na = _m.sqrt(sum(w * w for w in fv.values())) or 1.0
-                    nb = _m.sqrt(sum(w * w for w in qv.values())) or 1.0
-                    return inter / (na * nb)
-
-                cand = sorted(((2.0 * cos(f) + sc, f) for sc, f in cand), key=lambda x: -x[0])
+                ag = A.PetAgent(memory_path=mp)
             except Exception:
-                pass
-        return [f for sc, f in cand[:top]], mem
+                ag = None
+            self._q_agent, self._q_path = ag, mp
+        if ag is None:
+            return [], {"facts": []}
+        hits, verdict = ag.smart_query(q, top=top)
+        if not hits:
+            print("[*] «%s» → %s" % (q, verdict))
+        return hits, {"facts": ag.facts}
 
     def _helper_ask(self, name, q):
         if not q:
@@ -960,7 +1027,7 @@ class PetApp:
         print("[*] нейронка не запущена — Анима отвечает тем, что помнит (факты выше)")
 
     def _helper_export(self, name):
-        """Отсоединение: самостоятельный процесс со встроенными знаниями на момент экспорта."""
+        """Отсоединение: самостоятельный процесс с окном, встроенными знаниями, чек-листом и шаблонами."""
         if not name:
             print("[!] выберите имя помощника"); return
         cfg = O.load_agent_cfg(name)
@@ -988,13 +1055,22 @@ class PetApp:
             '# -*- coding: utf-8 -*-\n'
             '"""Помощник «%s» — отсоединён от Анимы (A*Zet) %s.\n'
             'Знания — снимок памяти на момент отсоединения (%d фактов).\n'
-            'Запуск: python %s              (живой диалог)\n'
-            '        python %s --q "вопрос" (один ответ)\n'
-            'С запущенной Ollama отвечает связно, без неё — по фактам. Только stdlib."""\n' % (
-                name, A.now(), len(facts), os.path.basename(out), os.path.basename(out)))
-        data = ("NAME = %r\nMODEL = %r\nFOCUS = %r\nINSTINCTS = %r\nFACTS = %r\n\n" % (
-            name, self.cfg.get("model", "qwen2.5:3b"), focus, instincts, facts))
-        body = r"""import re, sys, json, urllib.request
+            'Запуск: python %s                    (окно помощника)\n'
+            '        python %s --q "вопрос"      (один ответ в консоль)\n'
+            '        python %s --check файл.docx (проверка документа в консоль)\n'
+            'Умеет: ответы по знаниям, проверка документов (docx/pdf/txt/html) по вшитому\n'
+            'чек-листу договора, выдача готовых шаблонов (бриф, тайминг, райдер, плейлист).\n'
+            'С запущенной Ollama — связные ответы, без неё — факты и эвристика. Только stdlib."""\n' % (
+                name, A.now(), len(facts), os.path.basename(out), os.path.basename(out), os.path.basename(out)))
+        data = ("NAME = %r\nMODEL = %r\nFOCUS = %r\nINSTINCTS = %r\nFACTS = %r\nCHECKLIST = %r\nTEMPLATES = %r\n\n" % (
+            name, self.cfg.get("model", "qwen2.5:3b"), focus, instincts, facts, KP_CHECKLIST, KP_TEMPLATES))
+        body = r"""import re, sys, os, json, threading, urllib.request
+
+try:
+    import tkinter as tk
+    from tkinter import ttk, scrolledtext, filedialog
+except ImportError:
+    tk = None
 
 def alive():
     try:
@@ -1013,49 +1089,239 @@ def ask_ollama(prompt):
     except Exception:
         return None
 
+STOPWORDS = {"как", "что", "кто", "когда", "где", "почему", "сколько", "какие",
+             "какой", "какая", "зачем", "откуда", "можно", "нужно", "есть", "ли",
+             "там", "это", "правила", "форма"}
+
 def search(q, top=8):
-    qt = set(w for w in re.findall(r"[a-zа-яё0-9]{3,}", q.lower()))
-    sc = []
+    '''Честный поиск: морфология через префиксы 4+ символов и нормированный порог.
+    Возвращает только реально релевантные факты; иначе — пусто.'''
+    toks = [t.replace("ё", "е") for t in re.findall(r"[a-zа-яё0-9]{3,}", (q or "").lower())]
+    toks = [t for t in toks if t not in STOPWORDS and len(t) >= 4]
+    scored = []
     for f in FACTS:
-        txt = f["text"].lower()
-        s = 2.0 * sum(1 for t in qt if t in f.get("tags", [])) + sum(1.0 for t in qt if t in txt)
-        if s:
-            sc.append((s, f))
-    sc.sort(key=lambda x: -x[0])
-    return [f for _, f in sc[:top]]
+        ftext = f["text"].lower().replace("ё", "е")
+        ftoks = set(re.findall(r"[a-zа-я0-9]{3,}", ftext))
+        ftags = {t.replace("ё", "е") for t in f.get("tags", [])}
+        sc = 0.0
+        for t in toks:
+            if t in ftags:
+                sc += 2.0
+            elif t in ftoks:
+                sc += 1.0
+            else:
+                p4 = t[:4]
+                if len(p4) == 4:
+                    if any(x.startswith(p4) for x in ftags if len(x) >= 4):
+                        sc += 1.0
+                    elif any(x.startswith(p4) for x in ftoks if len(x) >= 4):
+                        sc += 0.7
+        if sc > 0:
+            scored.append((sc, f))
+    if not scored:
+        return []
+    best = max(s for s, _ in scored)
+    if best < 1.5:
+        return []
+    scored.sort(key=lambda x: -x[0])
+    return [f for s, f in scored if s >= best * 0.4][:top]
 
 def answer(q):
     hits = search(q)
     if not hits:
-        return "не знаю: в моих знаниях нет ничего по этому вопросу"
+        return "не знаю: в моих знаниях нет ничего по этому вопросу", []
     if alive():
         ctx = "\n".join("• (%s) %s" % (f["source"], f["text"]) for f in hits)
         a = ask_ollama("Ты — помощник «%s». Ниже факты из памяти питомца Анимы. Отвечай по-русски связно, "
                        "опираясь ТОЛЬКО на эти факты; не выдумывай; если не хватает — честно скажи.\n\n%s\n\nВопрос: %s\nОтвет:" % (
                            NAME, ctx, q))
         if a:
+            return a, []
+    return "нейронка не запущена — память отвечает фактами:", hits
+
+def extract_text(path):
+    ext = path.lower().rsplit(".", 1)[-1] if "." in path else ""
+    try:
+        if ext in ("txt", "md", "csv", "json"):
+            return open(path, encoding="utf-8", errors="ignore").read()[:200000]
+        if ext in ("html", "xml"):
+            import html as _h
+            data = open(path, encoding="utf-8", errors="ignore").read()
+            data = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", data, flags=re.S | re.I)
+            data = re.sub(r"<[^>]+>", " ", data)
+            return _h.unescape(data)[:200000]
+        if ext == "docx":
+            import zipfile, html as _h
+            with zipfile.ZipFile(path) as z:
+                data = z.read("word/document.xml").decode("utf-8", "ignore")
+            data = re.sub(r"</w:p>", "\n", data)
+            return _h.unescape(re.sub(r"<[^>]+>", " ", data))[:200000]
+        if ext == "pdf":
+            import zlib
+            data = open(path, "rb").read()
+            parts = []
+            for m in re.finditer(rb"stream\r?\n(.*?)endstream", data, re.S):
+                try:
+                    raw = zlib.decompress(m.group(1))
+                except Exception:
+                    continue
+                for t in re.findall(rb"\((.*?)(?<!\\)\)\s*Tj", raw):
+                    parts.append(t.decode("latin-1", "ignore"))
+                for t in re.findall(rb"\[(.*?)\]\s*TJ", raw, re.S):
+                    parts.append("".join(p.decode("latin-1", "ignore") for p in re.findall(rb"\((.*?)(?<!\\)\)", t)))
+            text = "\n".join(parts).strip()
+            return text[:200000] if text else None
+    except Exception:
+        return None
+    try:
+        return open(path, encoding="utf-8", errors="ignore").read()[:200000]
+    except Exception:
+        return None
+
+def check_document(path):
+    text = extract_text(path)
+    if not text or len(text) < 30:
+        return ("не смог прочитать файл. Поддержка: docx, txt, html, json, csv; pdf — как получится "
+                "(если пусто — пересохраните документ как txt). Файл: " + os.path.basename(path))
+    if alive():
+        prompt = ("Ты — помощник «%s» в ивент-агентстве. Проверь документ по чек-листу ниже. "
+                  "Для каждого пункта ответь кратко: ✔ есть / ✘ нет / ? неясно, и приведи короткую цитату "
+                  "из документа как доказательство. Не выдумывай: если пункта нет — так и скажи.\n\n"
+                  "ЧЕК-ЛИСТ:\n%s\n\nДОКУМЕНТ:\n%s\n\nОТЧЁТ:" % (
+                      NAME,
+                      "\n".join("%d. %s" % (i + 1, c[0]) for i, c in enumerate(CHECKLIST)),
+                      text[:12000]))
+        a = ask_ollama(prompt)
+        if a:
             return a
-    return "нейронка не запущена — память отвечает фактами:\n" + "\n".join(
-        "• (%s) %s" % (f["source"] or "?", f["text"]) for f in hits)
+    low = text.lower()
+    lines = []
+    for cname, markers in CHECKLIST:
+        found = False
+        for mk in markers:
+            pos = low.find(mk)
+            if pos >= 0:
+                frag = text[max(0, pos - 40):pos + 80].replace("\n", " ").strip()
+                lines.append("✔ %s — «%s...»" % (cname, frag))
+                found = True
+                break
+        if not found:
+            lines.append("✘ %s — в тексте не нашёл" % cname)
+    return "(нейронка не запущена — быстрая проверка по ключевым словам)\n\n" + "\n".join(lines)
+
+def show(out, text):
+    out.configure(state="normal")
+    out.delete("1.0", "end")
+    out.insert("1.0", text)
+    out.configure(state="disabled")
+
+def console():
+    print("Помощник «%s» — знаний: %d фактов, чек-лист: %d пунктов, шаблонов: %d." % (NAME, len(FACTS), len(CHECKLIST), len(TEMPLATES)))
+    if len(sys.argv) >= 3 and sys.argv[1] == "--q":
+        text, hits = answer(sys.argv[2])
+        print(text)
+        for h in hits:
+            print("• (%s) %s" % (h["source"] or "?", h["text"]))
+        return
+    if len(sys.argv) >= 3 and sys.argv[1] == "--check":
+        print(check_document(sys.argv[2]))
+        return
+    while True:
+        try:
+            q = input("вопрос> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if not q:
+            continue
+        text, hits = answer(q)
+        print(text)
+        for h in hits:
+            print("• (%s) %s" % (h["source"] or "?", h["text"]))
+
+def run_gui():
+    root = tk.Tk()
+    root.title("Помощник «%s» — знаний: %d фактов" % (NAME, len(FACTS)))
+    root.configure(bg="#101420")
+    top = tk.Frame(root, bg="#101420")
+    top.pack(fill="x", padx=10, pady=(10, 4))
+    tk.Label(top, text="🧩 Помощник «%s»" % NAME, font=("Courier", 12, "bold"),
+             bg="#101420", fg="#d4b06a").pack(side="left")
+    tk.Label(top, text="  снимок памяти от отсоединения", font=("Courier", 9),
+             bg="#101420", fg="#566075").pack(side="left")
+    row = tk.Frame(root, bg="#101420")
+    row.pack(fill="x", padx=10, pady=4)
+    qvar = tk.StringVar()
+    ent = tk.Entry(row, textvariable=qvar, bg="#222b3f", fg="#dfe4ee",
+                   insertbackground="#d4b06a", relief="flat", width=42)
+    ent.pack(side="left", fill="x", expand=True)
+
+    def on_ask():
+        q = qvar.get().strip()
+        if not q:
+            return
+        qvar.set("")
+        show(out, "ищу в знаниях...\n")
+        def work():
+            text, hits = answer(q)
+            full = text
+            if hits:
+                full += "\n\n" + "\n".join("• (%s) %s" % (h["source"] or "?", h["text"]) for h in hits)
+            root.after(0, lambda: show(out, full))
+        threading.Thread(target=work, daemon=True).start()
+
+    def on_check():
+        path = filedialog.askopenfilename(title="Документ для проверки (docx, pdf, txt, html)")
+        if not path:
+            return
+        show(out, "проверяю документ «%s»...\n" % os.path.basename(path))
+        def work():
+            rep = check_document(path)
+            root.after(0, lambda: show(out, rep))
+        threading.Thread(target=work, daemon=True).start()
+
+    def on_tpl():
+        menu = tk.Menu(root, tearoff=0, bg="#222b3f", fg="#dfe4ee")
+        for k in TEMPLATES:
+            menu.add_command(label=k, command=lambda k=k: show(out, TEMPLATES[k]))
+        menu.tk_popup(btn_tpl.winfo_rootx(), btn_tpl.winfo_rooty() + btn_tpl.winfo_height())
+
+    btn = tk.Button(row, text="Спросить", command=on_ask, bg="#222b3f", fg="#d4b06a",
+                    font=("Courier", 10, "bold"), relief="flat")
+    btn.pack(side="left", padx=(8, 0))
+    btn_chk = tk.Button(row, text="📁 Проверить документ", command=on_check, bg="#222b3f", fg="#dfe4ee",
+                        font=("Courier", 10), relief="flat")
+    btn_chk.pack(side="left", padx=(8, 0))
+    btn_tpl = tk.Button(row, text="📋 Шаблоны", command=on_tpl, bg="#222b3f", fg="#dfe4ee",
+                        font=("Courier", 10), relief="flat")
+    btn_tpl.pack(side="left", padx=(8, 0))
+    ent.bind("<Return>", lambda e: on_ask())
+    out = scrolledtext.ScrolledText(root, bg="#181f2e", fg="#dfe4ee",
+                                    insertbackground="#d4b06a", relief="flat",
+                                    font=("Courier", 10), state="disabled", width=80, height=22)
+    out.pack(fill="both", expand=True, padx=10, pady=(4, 10))
+    show(out, "Знаний: %d фактов (снимок на момент отсоединения).\n"
+              "• Введите вопрос — найду факты; с Ollama (%s) отвечу связно.\n"
+              "• «Проверить документ» — сверю договор по чек-листу из %d пунктов\n"
+              "  (есть/нет/неясно + цитаты). Форматы: docx, pdf, txt, html.\n"
+              "• «Шаблоны» — бриф клиента, тайминг, план подготовки, райдер, плейлист.\n"
+              "Помощник не выдумывает: отвечает только тем, что есть в его знаниях." % (
+                  len(FACTS), MODEL, len(CHECKLIST)))
+    root.mainloop()
 
 if __name__ == "__main__":
-    print("Помощник «%s» — знаний: %d фактов (снимок от отсоединения). Ctrl+C — выход." % (NAME, len(FACTS)))
-    if len(sys.argv) >= 3 and sys.argv[1] == "--q":
-        print(answer(sys.argv[2]))
+    if tk is None:
+        console()
     else:
-        while True:
-            try:
-                q = input("вопрос> ").strip()
-            except (EOFError, KeyboardInterrupt):
-                break
-            if q:
-                print(answer(q))
+        if len(sys.argv) >= 2 and sys.argv[1] in ("--q", "--check"):
+            console()
+        else:
+            run_gui()
 """
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(header + data + body)
-        print("[+] помощник «%s» отсоединён: %s (%d фактов)" % (name, out, len(facts)))
-        print("    запустить: python %s --q «вопрос»   или просто python %s (диалог)" % (
-            os.path.basename(out), os.path.basename(out)))
+        print("[+] помощник «%s» отсоединён: %s (%d фактов, чек-лист %d пунктов, %d шаблонов)" % (
+            name, out, len(facts), len(KP_CHECKLIST), len(KP_TEMPLATES)))
+        print("    запуск: python %s — окно; --q «вопрос» — консоль; --check файл — проверка документа" % os.path.basename(out))
 
     def build_settings(self, ctrl):
         e = {}
