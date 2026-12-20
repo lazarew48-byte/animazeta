@@ -1,0 +1,31 @@
+{
+ "state": {
+  "energy": 100,
+  "mood": 90,
+  "cleanliness": 90,
+  "xp": 0,
+  "imagination": 50,
+  "accepted_dreams": 0,
+  "rejected_dreams": 0,
+  "facts_count": 0,
+  "dreams_count": 0,
+  "bond": 30,
+  "stress": 0.0,
+  "turns": 0,
+  "last_act_turn": 0,
+  "mode": "researcher",
+  "mode_turns": 0
+ },
+ "facts": [],
+ "quarantine": [],
+ "next_id": 1,
+ "guided_weights": {},
+ "anima_forms": {},
+ "bridges": {},
+ "user_vocab": {},
+ "dream_log": [],
+ "profile": {
+  "domain": "универсал",
+  "created": "2026-12-20 00:00"
+ }
+}

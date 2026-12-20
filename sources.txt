@@ -1,0 +1,60 @@
+# sources.txt — источники знаний для Анимы 2.0 (собиратель и демон)
+# КУДА КЛАСТЬ: рядом с hub_gui.py (в папку Anima2.0).
+# ФОРМАТ: одна строка — одна лента/страница. Строки с # — комментарии, не читаются.
+# Проверено 19.12.2026: все НЕ закомментированные отвечают 200 и отдают RSS/XML.
+# Совет: активных лент держи 10–20. Демон за цикл берёт до 8 записей — больше лент
+# просто дольше цикл, не страшно, но и не полезнее.
+
+# ================= НАУКА И ТЕХНОЛОГИИ · РУС =================
+https://nplus1.ru/rss
+https://trv-science.ru/feed/
+https://chrdk.ru/feed/
+
+# ================= ИТ · РУС =================
+https://habr.com/ru/rss/news/?fl=ru
+https://habr.com/ru/rss/hubs/?fl=ru
+https://dtf.ru/rss/all
+https://vc.ru/rss
+https://lifehacker.ru/feed/
+
+# ================= НОВОСТИ · РУС =================
+https://lenta.ru/rss
+https://tass.ru/rss/v2.xml
+https://www.kommersant.ru/RSS/news.xml
+
+# ================= ИИ · МИРОВОЕ =================
+https://hnrss.org/frontpage
+https://feeds.arstechnica.com/arstechnica/index
+https://techcrunch.com/feed/
+https://www.theverge.com/rss/index.xml
+https://www.wired.com/feed/rss
+https://www.technologyreview.com/feed/
+https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss
+https://openai.com/blog/rss.xml
+https://research.google/blog/rss/
+https://huggingface.co/blog/feed.xml
+https://arxiv.org/rss/cs.AI
+
+# ------- доп. мировые (раскомментируй по вкусу) -------
+# https://venturebeat.com/feed/                        # бизнес ИИ и стартапы
+# https://www.zdnet.com/rss.xml                        # ИТ-индустрия
+# https://thenextweb.com/feed/                         # стартапы/технологии
+# https://feeds.bbci.co.uk/news/technology/rss.xml     # BBC технологии
+# https://www.theguardian.com/science/rss              # Guardian наука
+# https://news.mit.edu/rss/topic/artificial-intelligence2  # MIT News: ИИ
+# https://news.mit.edu/rss/feed                        # MIT News: всё
+# https://spectrum.ieee.org/feeds/topic/robotics.rss   # IEEE Spectrum: робототехника
+# https://spectrum.ieee.org/feeds/topic/computing.rss  # IEEE Spectrum: вычисления
+# https://aws.amazon.com/blogs/machine-learning/feed/  # AWS ML-инженерия
+# https://blog.python.org/feeds/posts/default?alt=rss  # официальный блог Python
+# https://dev.to/feed/                                 # сообщество разработчиков
+# https://towardsdatascience.com/feed                  # статьи по ML
+# https://simonwillison.net/atom/everything/           # LLM-практика (хороший блог)
+# https://lilianweng.github.io/index.xml               # глубокие разборы ML (OpenAI)
+# https://deepmind.google/blog/rss.xml                 # DeepMind (страница HTML — собирателю ок)
+# https://arxiv.org/rss/cs.CL                          # arXiv: языковые модели (иногда режет запросы)
+# https://arxiv.org/rss/cs.CV                          # arXiv: компьютерное зрение
+
+# ------- проверены, но НЕ включены (отдают отказ, не стабильно) -------
+# Google News по темам и Reddit (/r/MachineLearning) вернули ошибку доступа —
+# добавляй только если с твоей машины они отвечают.
